@@ -67,7 +67,9 @@ function Nav({ onNavigate }) {
 
       <ul id="primary-nav-menu" className={`nav-menu ${menuOpen ? 'nav-menu--open' : ''}`}>
         {LINKS.map(({ to, label }) => {
-          const isActive = location.pathname === to;
+          const isCurrent = location.pathname === to;
+          const isActive =
+          to === '/' ? isCurrent : isCurrent || location.pathname.startsWith(`${to}/`);
           return (
             <li key={to}>
               <Link
