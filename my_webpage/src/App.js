@@ -11,6 +11,7 @@ import Nav from './components/Nav';
 import Services, { ServiceDetail } from './components/layout/Services';
 import EntranceSplash from './components/EntranceSplash';
 import JournalComposer from './components/layout/JournalComposer';
+import BackToTop from './components/BackToTop';
 import './App.css';
 
 // Placeholders until Portfolio.js / Contact.js are wired in.
@@ -49,7 +50,7 @@ function ThemeToggle({ theme, onToggle }) {
 }
 
 
-function AppShell({ children, onLogoClick, onNavigate, theme, onToggleTheme }) {
+function AppShell({ children, onLogoClick, onNavigate, theme, onToggleTheme, splashOpen }) {
   return (
     <div className="App" data-theme={theme}>
       <div className="background">
@@ -74,6 +75,9 @@ function AppShell({ children, onLogoClick, onNavigate, theme, onToggleTheme }) {
           <p>&copy; 2026 Kaptured Moment. All rights reserved.</p>
         </div>
       </div>
+      {/* Inside .App on purpose: theme variables only reach descendants. */}
+      {!splashOpen && <BackToTop />}
+
     </div>
   );
 }
@@ -152,6 +156,7 @@ function App() {
         onNavigate={handleNavigate}
         theme={theme}
         onToggleTheme={toggleTheme}
+        splashOpen={showSplash}
         >
         <Routes>
           <Route path="/" element={<Home />} />
@@ -194,4 +199,6 @@ Help users have a clear way to return to the homepage seamlessly.
 
 * Keep the same consistent design and branding throughout all pages and components, including color schemes, typography, and imagery.
 (Ex. The picture frame style border around the main content area should be consistent across all pages.)
+
+* When the user scrolls down the page a "Back to Top" button should appear in the bottom right corner of screen, allowing users to quickly return to the top of the page. The button should be visually distinct and easy to click or tap.
 */
