@@ -51,6 +51,23 @@ function HeroBackground({ background }) {
 
 // ---- Updates / Recent Posts ----
 const UPDATES = [
+  {
+    date: 'November 2026',
+    title: 'New trip gallery added',
+    blurb: 'This gallery features photos from my recent trip to Montreal, Canada!',
+    media: { src: '/testingImages/IMG_3507.JPG', alt: 'Montreal trip photo' },
+  }
+  /* 
+  I want to turn this into a blog post type of thing where I can write a short blurb about the post and then link to the full post. 
+  But the blog type post is a clickable card link that takes you to the full post once you click on it. 
+  * I want to be able to add a title, date, and a short blurb about the post. I also want to be able to add an image or video to the post. 
+  * I want to be able to add multiple posts and have them displayed in a grid format on the homepage. 
+  * I want to be able to click on a post and be taken to the full post page where I can read the full post and see any additional media that was added. 
+  * I want to be able to easily add new posts and update existing posts from the admin side of the website/app.
+  * I want the posts to be displayed in reverse chronological order, with the most recent post at the top. 
+  * There can be a drop down menu or a filter option to allow user to sort the posts by date, title, or any other criteria that I choose.
+  * I want the posts to be visually appealing and engaging, with a consistent design and layout that matches the overall theme of the website/app. 
+ */ 
   // {
   //   date: 'September 2026',
   //   title: 'New portrait series added',
@@ -69,18 +86,24 @@ function UpdatesSection({ updates }) {
           `UPDATES` in Home.js.
         </div>
       ) : (
-        <div className="updates-grid">
-          {updates.map((post, i) => (
-            <article className="update-card" key={i}>
-              {post.media?.type === 'image' && (
-                <img src={post.media.src} alt="" className="update-media" />
-              )}
-              <p className="update-date">{post.date}</p>
-              <h3 className="update-title">{post.title}</h3>
-              <p className="update-blurb">{post.blurb}</p>
-            </article>
-          ))}
-        </div>
+       <div className="updates-grid">
+  {updates.map((post, i) => {
+    const src = post.media?.src;
+    if (post.media && !src) {
+      console.warn(`UPDATES[${i}] has media but no src. Check the import.`);
+    }
+    return (
+      <article className="update-card" key={i}>
+        {src && (
+          <img src={src} srcSet={post.media.srcSet} alt={post.media.alt || ''} className="update-media" />
+        )}
+        <p className="update-date">{post.date}</p>
+        <h3 className="update-title">{post.title}</h3>
+        <p className="update-blurb">{post.blurb}</p>
+      </article>
+    );
+  })}
+</div>
       )}
     </section>
   );
@@ -151,7 +174,7 @@ It is the landing page that welcomes the users to the website/app and encourages
 * THESE SHOULD BE SHOWCASED IN A VISUALLY APPEALING WAY, USING IMAGES, VIDEOS, OR OTHER MEDIA TO MAKE THE CONTENT MORE ENGAGING AND INTERESTING FOR USERS.
 * ALLOW THIS TO CAPTIVATE THE USERS ATTENTION AND ENCOURAGE THEM TO EXPLORE MORE.
 
- * i want to be able tp upload a picture if I would like in the background of the hompeage. Or it can be a collage. I want to be able to choose from either or seamlessly and effortlessly. Make this acccessible.
+ * I want to be able tp upload a picture if I would like in the background of the hompeage. Or it can be a collage. I want to be able to choose from either or seamlessly and effortlessly. Make this acccessible.
 
  * The theme switch from light to dark mode should be smooth and visually appealing, with a transition effect that enhances the user experience. The transition should be subtle and not distracting, allowing users to enjoy the change in theme without feeling overwhelmed or disoriented.
  The theme should also be consistent throughout the website/app, ensuring that all pages & components follow the same design principles and color schemes. This will create a cohesive and professional look for the website/app, enhancing the overall user experience.

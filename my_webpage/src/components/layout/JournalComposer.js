@@ -136,3 +136,4 @@ function JournalComposer() {
 }
 
 export default JournalComposer;
+
