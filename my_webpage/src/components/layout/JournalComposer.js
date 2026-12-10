@@ -137,3 +137,8 @@ function JournalComposer() {
 
 export default JournalComposer;
 
+/*
+* I want to be able to tie in the JournalComposer to the updates. Make it so that every blog post that I write can be added to the update section.
+* I want a prompt to show up after each blog post is written to ask if I want to add it to the updates section. If I say yes, then it should automatically add it to the updates section with the card, link to the card, thumbnail, date, title, and a blurb. The blurb should be the first 100 characters of the blog post body. If I say no, then it should not add it to the updates section.
+* I want this process to be seamless and effotless. I want to be able to do this without having to manually enter lines of code in the backend. I want to be able to do this in the website/app itself.
+*/
