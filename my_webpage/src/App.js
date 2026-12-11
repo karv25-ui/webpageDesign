@@ -7,6 +7,7 @@ import Contact from './components/layout/Contact';
 import About from './components/layout/About';
 import Testimonials from './components/layout/Testimonials';
 import Blog from './components/layout/Blog';
+import BlogPost from './components/layout/BlogPost';
 import Nav from './components/Nav';
 import Services, { ServiceDetail } from './components/layout/Services';
 import EntranceSplash from './components/EntranceSplash';
@@ -168,6 +169,7 @@ function App() {
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/journal-compose" element={<JournalComposer />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
         </Routes>
       </AppShell>
 

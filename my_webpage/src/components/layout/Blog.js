@@ -47,48 +47,39 @@ I want it to be a place where people can be themselves and not have to worry abo
   I want it to be a place where people can connect with each other and have discussions about different topics.
 */
 
+import { Link } from 'react-router-dom';
+import POSTS, { formatPostDate, thumbnailFor } from '../postsData';
 import './Blog.css';
 
-// ---- Journal posts — personal only, manually maintained ----
-// Add a new entry to the TOP of this array whenever you want to post.
-// `mood` and `tags` are optional — leave either out and that part just
-// won't render. `body` can be multiple paragraphs — separate them with a
-// blank line and each becomes its own paragraph. For an image, import it
-// the same way we've done elsewhere (About.js self-portraits, Home.js
-// background) to avoid a broken-import build error:
-//   import post1Image from './journal/post1.jpg';
-// then: media: { type: 'image', src: post1Image }
-const POSTS = [
-  // {
-  //   date: 'September 2026',
-  //   title: 'Post title',
-  //   mood: 'inspired',
-  //   tags: ['photography', 'behind-the-scenes'],
-  //   body: `First paragraph.
-  //
-  // Second paragraph.`,
-  //   media: null,
-  // },
-];
+// Newest first. Add and edit posts in postsData.js.
+const SORTED_POSTS = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
 
 function PostBody({ body }) {
-  const paragraphs = body.split(/\n\s*\n/);
+  const paragraphs = (body || '').split(/\n\s*\n/);
   return paragraphs.map((p, i) => <p key={i}>{p.trim()}</p>);
 }
 
 function PostCard({ post }) {
+  const thumb = thumbnailFor(post.cover);
+  const isVideo = post.cover?.type === 'video';
+
   return (
     <article className="post-card">
       <div className="post-meta">
-        <span className="post-date">{post.date}</span>
+        <time className="post-date" dateTime={post.date}>
+          {formatPostDate(post.date)}
+        </time>
         {post.mood && <span className="post-mood">current mood: {post.mood}</span>}
       </div>
 
-      <h2 className="post-title">{post.title}</h2>
+      <h2 className="post-title">
+        <Link to={`/blog/${post.slug}`} className="post-title-link">
+          {post.title}
+        </Link>
+      </h2>
 
-      {post.media?.type === 'image' && (
-        <img src={post.media.src} alt="" className="post-media" />
-      )}
+      {thumb && <img src={thumb} alt={post.cover.alt || ''} className="post-media" loading="lazy" />}
+      {isVideo && <p className="post-video-tag">Includes a video. Open the post to watch.</p>}
 
       <div className="post-body">
         <PostBody body={post.body} />
@@ -101,6 +92,10 @@ function PostCard({ post }) {
           ))}
         </ul>
       )}
+
+      <Link to={`/blog/${post.slug}`} className="post-permalink">
+        Open post &rarr;
+      </Link>
     </article>
   );
 }
@@ -111,21 +106,22 @@ function Blog() {
       <section className="blog-intro">
         <p className="blog-eyebrow">The Journal</p>
         <h1 className="blog-title">
-          Thoughts, Behind the Scenes &amp; Everything In Between!
+          Thoughts, Behind the Scenes &amp; Everything In Between
         </h1>
         <p className="blog-subtitle">
-          A running log of what's on my mind — the creative process, life
+          A running log of what's on my mind: the creative process, life
           behind the lens, and whatever else feels worth writing down.
         </p>
       </section>
 
       <section className="blog-feed">
-        {POSTS.length === 0 ? (
+        {SORTED_POSTS.length === 0 ? (
           <div className="blog-empty">
-            No posts yet — Entries will appear here once they are published. Check back soon!
+            No posts yet. Add entries to `POSTS` in postsData.js whenever
+            you're ready to start writing.
           </div>
         ) : (
-          POSTS.map((post, i) => <PostCard post={post} key={i} />)
+          SORTED_POSTS.map((post) => <PostCard post={post} key={post.slug} />)
         )}
       </section>
     </div>

@@ -1,5 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { getUpdates } from './updatesData';
+import { thumbnailFor } from './postsData';
+import { FaPlay } from 'react-icons/fa';
+import { useMemo } from 'react';
 import './Home.css';
 
 function getStamp(date) {
@@ -50,60 +54,112 @@ function HeroBackground({ background }) {
 }
 
 // ---- Updates / Recent Posts ----
-const UPDATES = [
-  {
-    date: 'November 2026',
-    title: 'New trip gallery added',
-    blurb: 'This gallery features photos from my recent trip to Montreal, Canada!',
-    media: { src: '/testingImages/IMG_3507.JPG', alt: 'Montreal trip photo' },
-  }
-  /* 
-  I want to turn this into a blog post type of thing where I can write a short blurb about the post and then link to the full post. 
-  But the blog type post is a clickable card link that takes you to the full post once you click on it. 
-  * I want to be able to add a title, date, and a short blurb about the post. I also want to be able to add an image or video to the post. 
-  * I want to be able to add multiple posts and have them displayed in a grid format on the homepage. 
-  * I want to be able to click on a post and be taken to the full post page where I can read the full post and see any additional media that was added. 
-  * I want to be able to easily add new posts and update existing posts from the admin side of the website/app.
-  * I want the posts to be displayed in reverse chronological order, with the most recent post at the top. 
-  * There can be a drop down menu or a filter option to allow user to sort the posts by date, title, or any other criteria that I choose.
-  * I want the posts to be visually appealing and engaging, with a consistent design and layout that matches the overall theme of the website/app. 
- */ 
-  // {
-  //   date: 'September 2026',
-  //   title: 'New portrait series added',
-  //   blurb: 'A short line about what this update is.',
-  //   media: null,
-  // },
+const UPDATES = getUpdates();
+
+function formatPostDate(date) {
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date(`${date}T00:00:00`));
+}
+
+// ---- Updates: sorting ----
+const SORT_OPTIONS = [
+  { id: 'newest', label: 'Newest first' },
+  { id: 'oldest', label: 'Oldest first' },
+  { id: 'title', label: 'Title (A–Z)' },
 ];
 
-function UpdatesSection({ updates }) {
+// 'YYYY-MM-DD' strings sort correctly as plain text.
+function sortUpdates(list, mode) {
+  const copy = [...list];
+  if (mode === 'title') return copy.sort((a, b) => a.title.localeCompare(b.title));
+  const dir = mode === 'oldest' ? 1 : -1;
+  return copy.sort((a, b) => dir * a.date.localeCompare(b.date));
+}
+
+function UpdateCard({ post }) {
+  const thumb = thumbnailFor(post.cover);
+  const isVideo = post.cover?.type === 'video';
+
   return (
-    <section className="updates-section">
-      <h2 className="updates-heading">Updates &amp; Recent Posts</h2>
+    <article className="update-card">
+      {thumb && (
+        <div className="update-thumb">
+          <img
+            src={thumb}
+            alt={post.cover.alt || ''}
+            className="update-media"
+            loading="lazy"
+          />
+          {isVideo && (
+            <span className="update-play" aria-hidden="true">
+              <FaPlay />
+            </span>
+          )}
+        </div>
+      )}
+      <div className="update-card-body">
+        <p className="update-date">{formatPostDate(post.date)}</p>
+        <h3 className="update-title">
+          {/* This link is stretched over the whole card in the CSS. */}
+          <Link to={post.to} className="update-link">
+            {post.title}
+            {isVideo && <span className="update-sr-only"> (includes video)</span>}
+          </Link>
+        </h3>
+        <p className="update-blurb">{post.blurb}</p>
+        <span className="update-more" aria-hidden="true">Read the full post &rarr;</span>
+      </div>
+    </article>
+  );
+}
+
+function UpdatesSection({ updates }) {
+  const [sort, setSort] = useState('newest');
+  const sorted = useMemo(() => sortUpdates(updates, sort), [updates, sort]);
+  const sortLabel = SORT_OPTIONS.find((o) => o.id === sort).label;
+
+  return (
+    <section className="updates-section" aria-labelledby="updates-heading">
+      <div className="updates-header">
+        <div className="updates-titles">
+          <p className="updates-eyebrow">What&rsquo;s new</p>
+          <h2 id="updates-heading" className="updates-heading">
+            Updates <em>&amp;</em> Recent Posts
+          </h2>
+          <span className="updates-rule" aria-hidden="true" />
+        </div>
+
+        {updates.length > 1 && (
+          <div className="updates-sort">
+            <label htmlFor="updates-sort">Sort by</label>
+            <select id="updates-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+              {SORT_OPTIONS.map((o) => (
+                <option key={o.id} value={o.id}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+        )}
+      </div>
+
       {updates.length === 0 ? (
         <div className="updates-empty">
-          New posts and announcements will show up here — add entries to
-          `UPDATES` in Home.js.
+          New posts and announcements will show up here. Add entries to
+          `updatesData.js`.
         </div>
       ) : (
-       <div className="updates-grid">
-  {updates.map((post, i) => {
-    const src = post.media?.src;
-    if (post.media && !src) {
-      console.warn(`UPDATES[${i}] has media but no src. Check the import.`);
-    }
-    return (
-      <article className="update-card" key={i}>
-        {src && (
-          <img src={src} srcSet={post.media.srcSet} alt={post.media.alt || ''} className="update-media" />
-        )}
-        <p className="update-date">{post.date}</p>
-        <h3 className="update-title">{post.title}</h3>
-        <p className="update-blurb">{post.blurb}</p>
-      </article>
-    );
-  })}
-</div>
+        <>
+          <p className="update-sr-only" aria-live="polite">
+            Showing {sorted.length} updates, sorted: {sortLabel}
+          </p>
+          <div className="updates-grid">
+            {sorted.map((post) => (
+              <UpdateCard post={post} key={post.slug} />
+            ))}
+          </div>
+        </>
       )}
     </section>
   );
