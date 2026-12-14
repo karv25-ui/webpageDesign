@@ -125,9 +125,9 @@ function UpdatesSection({ updates }) {
     <section className="updates-section" aria-labelledby="updates-heading">
       <div className="updates-header">
         <div className="updates-titles">
-          <p className="updates-eyebrow">What&rsquo;s new</p>
+          <p className="updates-eyebrow">What&rsquo;s new!</p>
           <h2 id="updates-heading" className="updates-heading">
-            Updates <em>&amp;</em> Recent Posts
+            Updates <em>&amp;</em> Recent Posts:
           </h2>
           <span className="updates-rule" aria-hidden="true" />
         </div>

@@ -269,7 +269,7 @@
 
 .updates-rule {
   display: block;
-  width: 72px;
+  width: 100%;
   height: 3px;
   margin-top: 16px;
   border-radius: 999px;

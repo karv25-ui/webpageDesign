@@ -6,6 +6,8 @@ const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/portfolio', label: 'Portfolio' },
+  { to: '/demos', label: 'Demos' },
+  { to: '/magazine', label: 'Magazine' },
   { to: '/testimonials', label: 'Testimonials' },
   { to: '/services', label: 'Services' },
   { to: '/blog', label: 'Blog' },
@@ -110,4 +112,6 @@ It serves as the navigation bar for the website/app, allowing users to navigate 
 * The navbar will also include a dropdown menu for users to access additional options or features, such as account settings, notifications, etc, providing a more comprehensive navigation experience for users.
 * The navbar will also include a hamburger menu for mobile device, allowing for a more compact and user-friendly navigation experience on smaller screens.
 * Users will also have the option to have the navbar fixed at the top of the page, allowing for easy access to navigation links as they scroll through the content of the website/app.
+/*
+
 */

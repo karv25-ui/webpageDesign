@@ -9,6 +9,8 @@ import Testimonials from './components/layout/Testimonials';
 import Blog from './components/layout/Blog';
 import BlogPost from './components/layout/BlogPost';
 import Nav from './components/Nav';
+import Demos from './components/layout/Demos';
+import Magazine from './components/layout/Magazine';
 import Services, { ServiceDetail } from './components/layout/Services';
 import EntranceSplash from './components/EntranceSplash';
 import JournalComposer from './components/layout/JournalComposer';
@@ -166,6 +168,8 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceId" element={<ServiceDetail />} />
+          <Route path="/demos" element={<Demos />} />
+          <Route path="/magazine" element={<Magazine />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/journal-compose" element={<JournalComposer />} />
           <Route path="/blog" element={<Blog />} />
@@ -198,9 +202,12 @@ Help users have a clear way to return to the homepage seamlessly.
 * The website/app should be responsive and optimized for different screen sizes and devices. 
 * The website/app should be accessible to users with disabilities, including those who use screen readers or keyboard navigation.
 * The website/app should have a consistent design and branding throughout all pages and components. 
-
+/*
 * Keep the same consistent design and branding throughout all pages and components, including color schemes, typography, and imagery.
 (Ex. The picture frame style border around the main content area should be consistent across all pages.)
-
+/*
 * When the user scrolls down the page a "Back to Top" button should appear in the bottom right corner of screen, allowing users to quickly return to the top of the page. The button should be visually distinct and easy to click or tap.
+/*
+* I want users to be too caught up in experiencing the website/app to the point where they dont want to leave the website/app. I want users to be able to experience the website/app in a seamless way without having to leave the website/app.
+* I want users to experience such a fun time on the website/app that they want to come back to the website/app again and again. I want users to have such a fun time on the website/app that they want to share it with their friends and family. 
 */
