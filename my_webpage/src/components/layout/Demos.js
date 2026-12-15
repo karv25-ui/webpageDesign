@@ -87,6 +87,7 @@ const DEMOS = [
   //   url: 'https://your-demo.vercel.app',
   //   repo: 'https://github.com/you/your-repo',
   //   thumbnail: { src: '/demos/my-first-demo.jpg', alt: 'Screenshot of the demo' },
+  //   feedback: true | false, // Give Feedback Button, for false leave it out for (no)
   // },
 ];
 
