@@ -209,5 +209,6 @@ Help users have a clear way to return to the homepage seamlessly.
 * When the user scrolls down the page a "Back to Top" button should appear in the bottom right corner of screen, allowing users to quickly return to the top of the page. The button should be visually distinct and easy to click or tap.
 /*
 * I want users to be too caught up in experiencing the website/app to the point where they dont want to leave the website/app. I want users to be able to experience the website/app in a seamless way without having to leave the website/app.
-* I want users to experience such a fun time on the website/app that they want to come back to the website/app again and again. I want users to have such a fun time on the website/app that they want to share it with their friends and family. 
+* I want users to experience such a fun time on the website/app that they want to come back to the website/app again and again. I want users to have such a fun time on the website/app that they want to share it with their friends and family.
+* Whenever a user opens the website/app, on their mobile phone. There will be an alert box that prompts if they want to add the website/app to their home screen. If they click "Yes", the website/app will be added to their home screen and they will be able to access it like a native app. If they click "No", the alert box will not appear again for that user. 
 */
