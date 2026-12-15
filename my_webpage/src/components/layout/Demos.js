@@ -46,7 +46,7 @@ const SECTIONS = [
     label: 'Vibe Coding Builds:',
     description:
       'Projects I built with AI coding tools and assistance. Try them out and see what that way of building can make.',
-    feedbackByDefault: false,
+    feedbackByDefault: true,
   },
 ];
 
@@ -75,6 +75,7 @@ const DEMOS = [
     tryThis: 'Upload a file or folder and share the link with your client.',
     tech: ['TypeScript', 'React', 'Vibe Coding'],
     url: 'https://frameshift.world',
+    feedback: true, // Give Feedback Button
   },
   // {
   //   id: 'my-first-demo',
@@ -414,7 +415,7 @@ function Demos() {
 
             {items.length === 0 ? (
               <div className="dm-empty">
-                Demos coming soon. Add entries to `DEMOS` in Demos.js.
+                Demos coming soon..
               </div>
             ) : (
               <div className="dm-grid">
