@@ -26,25 +26,24 @@ import './Demos.css';
 // A first draft written from your notes. Rewrite it in your own voice.
 // Each string in `paragraphs` is one paragraph.
 const WHY = {
-  heading: 'Why this page exists',
+  heading: 'Why this page exists?',
   paragraphs: [
-    "I build software, and I think a project is better experienced than described. A screenshot can't show you how something feels to use, so this page lets you try my work yourself, right here on the site.",
-    "Putting my code out in public also helps me grow as a developer. Every demo is a chance to find out what works, what breaks, and what to build next. Your feedback on the Scratch Builds helps me make better functions and better ideas.",
-    "I split the page in two so it's clear how each project was made. Scratch Builds are written from the ground up. Vibe Coding Builds are made with AI coding tools and assistance. I'd rather be upfront about how each one got built.",
+   "I built this page to showcase my coding projects and give users a chance to experience them in a seamless way.",
+   "This is my opportunity to show off my skills and creativity as a developer & get feedback from you guys to help me grow as a developer!",
   ],
 };
 
 const SECTIONS = [
   {
     id: 'scratch',
-    label: 'Scratch Builds',
+    label: 'Scratch Builds:',
     description:
       'Projects I built from the ground up. Try them out, then tell me what you think so I can make them better.',
     feedbackByDefault: true,
   },
   {
     id: 'vibe',
-    label: 'Vibe Coding Builds',
+    label: 'Vibe Coding Builds:',
     description:
       'Projects I built with AI coding tools and assistance. Try them out and see what that way of building can make.',
     feedbackByDefault: false,
@@ -68,6 +67,15 @@ const SECTIONS = [
 //   feedback   optional true/false to override the section default
 //   height     optional embed height in px (default 560)
 const DEMOS = [
+  {
+    id: 'vibe-coding-demo1',
+    section: 'vibe',
+    title: 'Frameshift - File Delivery App',
+    summary: "A file delivery app built with Vibe Coding, allowing photographers and videographers to send large files to clients quickly and securely.",
+    tryThis: 'Upload a file or folder and share the link with your client.',
+    tech: ['TypeScript', 'React', 'Vibe Coding'],
+    url: 'https://frameshift.world',
+  },
   // {
   //   id: 'my-first-demo',
   //   section: 'scratch',
@@ -375,6 +383,7 @@ function Demos() {
       <section className="dm-intro">
         <p className="dm-eyebrow">Under the Hood</p>
         <h1 className="dm-title">Demos</h1>
+        <span className="dm-rule" aria-hidden="true" />
         <p className="dm-subtitle">
           Software I&rsquo;ve built, ready to try. Launch a demo right on this page or in its own
           tab, click around, and where there&rsquo;s a feedback button, tell me what worked and
@@ -400,6 +409,7 @@ function Demos() {
             <h2 id={`dm-sec-${section.id}`} className="dm-heading">
               {section.label}
             </h2>
+            <span className="dm-rule dm-rule--section" aria-hidden="true" />
             <p className="dm-section-desc">{section.description}</p>
 
             {items.length === 0 ? (
