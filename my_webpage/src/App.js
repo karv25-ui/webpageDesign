@@ -10,7 +10,7 @@ import Blog from './components/layout/Blog';
 import BlogPost from './components/layout/BlogPost';
 import Nav from './components/Nav';
 import Demos from './components/layout/Demos';
-import Magazine from './components/layout/Magazine';
+import Magazine, { MagazineEntry } from './components/layout/Magazine';
 import Services, { ServiceDetail } from './components/layout/Services';
 import EntranceSplash from './components/EntranceSplash';
 import JournalComposer from './components/layout/JournalComposer';
@@ -170,6 +170,7 @@ function App() {
           <Route path="/services/:serviceId" element={<ServiceDetail />} />
           <Route path="/demos" element={<Demos />} />
           <Route path="/magazine" element={<Magazine />} />
+          <Route path="/magazine/:slug" element={<MagazineEntry />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/journal-compose" element={<JournalComposer />} />
           <Route path="/blog" element={<Blog />} />
