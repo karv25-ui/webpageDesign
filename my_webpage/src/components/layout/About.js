@@ -137,8 +137,7 @@ function SelfPortraitGallery({ photos, limit }) {
   if (shown.length === 0) {
     return (
       <div className="portrait-empty">
-        Self-portraits coming soon — add images to `SELF_PORTRAITS_MANUAL`
-        in About.js.
+        Self-portraits coming soon..
       </div>
     );
   }

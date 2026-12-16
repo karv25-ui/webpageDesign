@@ -11,6 +11,7 @@ import BlogPost from './components/layout/BlogPost';
 import Nav from './components/Nav';
 import Demos from './components/layout/Demos';
 import Magazine, { MagazineEntry } from './components/layout/Magazine';
+import MagazineComposer from './components/layout/MagazineComposer';
 import Services, { ServiceDetail } from './components/layout/Services';
 import EntranceSplash from './components/EntranceSplash';
 import JournalComposer from './components/layout/JournalComposer';
@@ -171,6 +172,7 @@ function App() {
           <Route path="/demos" element={<Demos />} />
           <Route path="/magazine" element={<Magazine />} />
           <Route path="/magazine/:slug" element={<MagazineEntry />} />
+          <Route path="/magazine-compose" element={<MagazineComposer />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/journal-compose" element={<JournalComposer />} />
           <Route path="/blog" element={<Blog />} />
