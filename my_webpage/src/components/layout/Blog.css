@@ -167,3 +167,15 @@
 .post-permalink:hover {
   text-decoration: underline;
 }
+
+.post-body a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-body a:hover {
+  color: var(--gold);
+}
+.post-body strong {
+  font-weight: 500;
+}

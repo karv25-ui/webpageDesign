@@ -166,3 +166,33 @@
   font-size: 0.75rem;
   color: var(--gold);
 }
+
+.ud-body a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ud-body a:hover {
+  color: var(--gold);
+}
+.ud-body a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.ud-body strong {
+  font-weight: 500;
+}
+
+/* Hidden text announced to screen readers after external links. */
+.rt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

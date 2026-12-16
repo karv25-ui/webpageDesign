@@ -1,4 +1,5 @@
 import { findPost } from './postsData';
+import { stripMarkup } from './richText';
 
 // ---- Homepage "Updates" = short promos for full blog posts ----
 // Each promo points at a post in postsData.js by slug. Clicking the card
@@ -18,10 +19,10 @@ const UPDATES = [
   },
 ];
 
-function excerpt(text = '', max = 140) {
-  const first = text.split(/\n\s*\n/)[0].trim();
-  if (first.length <= max) return first;
-  return `${first.slice(0, max).replace(/\s+\S*$/, '')}…`;
+function excerpt(text = '', max = 100) {
+  const flat = stripMarkup(text).replace(/\s+/g, ' ').trim();
+  if (flat.length <= max) return flat;
+  return `${flat.slice(0, max).trimEnd()}…`;
 }
 
 // Fills in each promo from the post it points at.

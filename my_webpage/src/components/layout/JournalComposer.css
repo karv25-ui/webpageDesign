@@ -9,6 +9,9 @@
   color: var(--cream);
   font-family: 'Work Sans', sans-serif;
 }
+.composer--wide {
+  max-width: 1180px;
+}
 
 .composer-eyebrow {
   font-family: 'IBM Plex Mono', monospace;
@@ -33,7 +36,8 @@
   max-width: 60ch;
   margin: 0 0 16px;
 }
-.composer-subtitle code {
+.composer code,
+.jc-dialog code {
   color: var(--amber);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85em;
@@ -49,9 +53,68 @@
   color: var(--muted);
 }
 
+.composer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* ---- Layout: form, and preview beside it on wide screens ---- */
+.composer-layout {
+  margin-top: 24px;
+}
+@media (min-width: 1000px) {
+  .composer-layout--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .jc-preview-wrap {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}
+
+.jc-preview-wrap {
+  margin-top: 40px;
+  border: 1px solid rgba(212, 160, 84, 0.25);
+  border-radius: 12px;
+  background: var(--bg);
+}
+@media (min-width: 1000px) {
+  .jc-preview-wrap {
+    margin-top: 0;
+  }
+}
+.jc-preview-label {
+  margin: 0;
+  padding: 12px 24px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.jc-preview-wrap > .composer-hint {
+  display: block;
+  padding: 12px 24px 24px;
+}
+.jc-preview-wrap .ud {
+  max-width: none;
+  margin: 0;
+  padding: 16px 24px 28px;
+}
+.jc-preview-wrap .ud-title {
+  font-size: 1.7rem;
+}
+
 /* ---- Form ---- */
 .composer-form {
-  margin-top: 40px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -69,7 +132,8 @@
   gap: 6px;
 }
 
-.composer-field label {
+.composer-field > label,
+.jc-linkrow label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.06em;
@@ -79,7 +143,8 @@
 
 .composer-field input,
 .composer-field select,
-.composer-field textarea {
+.composer-field textarea,
+.jc-linkrow input {
   background: var(--bg-alt);
   border: 1px solid rgba(212, 160, 84, 0.3);
   border-radius: 6px;
@@ -90,11 +155,17 @@
 }
 .composer-field input:focus,
 .composer-field select:focus,
-.composer-field textarea:focus {
+.composer-field textarea:focus,
+.jc-linkrow input:focus {
   outline: none;
   border-color: var(--amber);
 }
-.composer-field [aria-invalid="true"] {
+.composer-field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.composer-field [aria-invalid="true"],
+.jc-linkrow [aria-invalid="true"] {
   border-color: var(--error);
 }
 
@@ -103,10 +174,19 @@
   line-height: 1.5;
   color: var(--muted);
 }
-
 .composer-error {
   font-size: 0.8rem;
   color: var(--error);
+}
+
+.composer-editing {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--amber);
+  background: var(--bg-alt);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .composer-slug {
@@ -122,6 +202,113 @@
 .composer-slug input {
   flex: 1;
   min-width: 0;
+}
+
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---- Formatting toolbar ---- */
+.jc-toolbar {
+  display: flex;
+  gap: 6px;
+}
+.jc-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--bg-alt);
+  border: 1px solid rgba(212, 160, 84, 0.3);
+  border-radius: 6px;
+  color: var(--cream);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.jc-toolbar button:hover {
+  border-color: var(--amber);
+}
+.jc-toolbar button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.jc-linkrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(212, 160, 84, 0.3);
+  border-radius: 8px;
+}
+.jc-linkrow input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ---- Cover and gallery groups ---- */
+.jc-group,
+.jc-media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  min-width: 0;
+  border: 1px solid rgba(212, 160, 84, 0.25);
+  border-radius: 10px;
+  padding: 20px;
+}
+.jc-media {
+  background: var(--bg-alt);
+}
+.jc-group > legend,
+.jc-media > legend {
+  padding: 0 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.jc-media .composer-field input,
+.jc-media .composer-field select {
+  background: var(--bg);
+}
+
+.jc-media-controls,
+.jc-add-row,
+.jc-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.jc-file {
+  position: relative;
+  cursor: pointer;
+}
+.jc-file:focus-within {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+.jc-file-msg {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.jc-file-msg--error {
+  color: var(--error);
+}
+
+.jc-thumb {
+  display: block;
+  max-width: 220px;
+  max-height: 160px;
+  border-radius: 6px;
+  object-fit: cover;
 }
 
 /* ---- Buttons ---- */
@@ -164,8 +351,49 @@
   font-size: 0.8rem;
 }
 
-.composer-finish {
-  align-self: flex-start;
+.jc-textbtn {
+  min-height: 44px;
+  padding: 0 8px;
+  background: none;
+  border: none;
+  color: var(--amber);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.jc-textbtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+.jc-textbtn--danger {
+  color: var(--error);
+}
+.jc-textbtn:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Draft banner ---- */
+.jc-draft {
+  margin-top: 32px;
+  padding: 14px 18px;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+.jc-draft p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.jc-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* ---- Prompt dialog ---- */
@@ -301,6 +529,35 @@
   color: var(--cream);
 }
 
+.jc-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.jc-files li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-alt);
+  border: 1px solid rgba(212, 160, 84, 0.2);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.jc-files li span {
+  color: var(--muted);
+}
+.jc-files-target {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .composer-result-actions {
   display: flex;
   flex-wrap: wrap;
@@ -323,8 +580,11 @@
 @media (max-width: 480px) {
   .composer { padding: 40px 20px 72px; }
   .composer-row { grid-template-columns: 1fr; }
-  .composer-finish { align-self: stretch; }
+  .composer-actions .jc-btn { flex: 1 1 100%; }
+  .jc-group,
+  .jc-media { padding: 16px; }
   .jc-dialog { padding: 20px; }
   .jc-dialog-actions { flex-direction: column-reverse; }
   .jc-dialog-actions .jc-btn { width: 100%; }
+  .jc-preview-wrap .ud { padding: 16px; }
 }
