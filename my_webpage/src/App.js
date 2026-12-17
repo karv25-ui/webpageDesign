@@ -5,6 +5,7 @@ import KapturedMoment from './components/KapturedMoment.png';
 import Home from './components/Home';
 import Contact from './components/layout/Contact';
 import About from './components/layout/About';
+import Portfolio from './components/layout/Portfolio';
 import Testimonials from './components/layout/Testimonials';
 import Blog from './components/layout/Blog';
 import BlogPost from './components/layout/BlogPost';
@@ -17,16 +18,6 @@ import EntranceSplash from './components/EntranceSplash';
 import JournalComposer from './components/layout/JournalComposer';
 import BackToTop from './components/BackToTop';
 import './App.css';
-
-// Placeholders until Portfolio.js / Contact.js are wired in.
-function Portfolio() {
-  return (
-    <div className="portfolio-placeholder">
-      <h2>Portfolio</h2>
-      <p>Coming soon — building this next.</p>
-    </div>
-  );
-}
 
 // Flash: peak-white window is 10%–60% of its 700ms animation (see
 // @keyframes cameraFlash in App.css) — 350ms sits comfortably inside it.

@@ -389,8 +389,7 @@ function Testimonials() {
         <h2 className="t-heading">What Clients Are Saying</h2>
         {TESTIMONIALS.length === 0 ? (
           <div className="t-empty">
-            Testimonials will appear here — add approved entries to
-            `TESTIMONIALS` in Testimonials.js.
+            Testimonials will appear here.
           </div>
         ) : (
           <TestimonialFeed items={TESTIMONIALS} />

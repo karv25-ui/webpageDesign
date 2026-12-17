@@ -1,0 +1,958 @@
+/* Portfolio. Inherits theme variables from .App (never redeclare them here).
+   Per-project and per-category colours arrive as --pf-accent (set inline).
+   --pf-accent is used for bars, borders and dots. Text on theme backgrounds uses
+   --amber / --gold so contrast holds in both themes. */
+
+.pf-page {
+  --pf-line: rgba(164, 144, 124, 0.35);
+  --pf-accent: var(--amber);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) 20px 96px;
+  color: var(--cream);
+  font-family: 'Work Sans', system-ui, sans-serif;
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  .pf-page {
+    --pf-line: color-mix(in srgb, var(--gold) 32%, transparent);
+  }
+}
+
+.pf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- headings ---------- */
+.pf-eyebrow {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.pf-eyebrow--accent {
+  color: var(--cream);
+}
+.pf-title,
+.pf-dtitle,
+.pf-h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--cream);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.pf-title {
+  margin: 8px 0 12px;
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+}
+.pf-title em {
+  color: var(--amber);
+  font-style: italic;
+}
+.pf-dtitle {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+}
+.pf-h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+.pf-title:focus,
+.pf-dtitle:focus {
+  outline: none;
+}
+.pf-lede,
+.pf-ddek {
+  max-width: 62ch;
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pf-ddek {
+  font-size: 1.2rem;
+}
+.pf-rule {
+  height: 3px;
+  width: 96px;
+  margin-top: 16px;
+  background: var(--pf-accent);
+  border-radius: 2px;
+}
+.pf-hint {
+  margin: 4px 0 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- breadcrumbs ---------- */
+.pf-crumbs {
+  margin-bottom: 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+}
+.pf-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-crumbs li + li::before {
+  content: '/';
+  margin: 0 8px;
+  color: var(--muted);
+}
+.pf-crumbs a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 3px;
+}
+.pf-crumbs a:hover {
+  color: var(--amber);
+}
+.pf-crumbs [aria-current='page'] {
+  color: var(--cream);
+}
+
+/* ---------- buttons, inputs ---------- */
+.pf-btn {
+  box-sizing: border-box;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font: 600 0.92rem 'Work Sans', system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.pf-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.pf-btn--solid {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a140f;
+}
+.pf-btn--solid:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: #1a140f;
+}
+.pf-btn--small {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+.pf-btn[aria-pressed='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a140f;
+}
+.pf-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+
+.pf-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pf-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--pf-line);
+  border-radius: 10px;
+  background: var(--bg-alt);
+  color: var(--cream);
+  font: 1rem 'Work Sans', system-ui, sans-serif;
+}
+.pf-input:hover {
+  border-color: var(--gold);
+}
+.pf-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.pf-page a:focus-visible,
+.pf-page button:focus-visible,
+.pf-page input:focus-visible,
+.pf-page select:focus-visible,
+.pf-page textarea:focus-visible,
+.pf-row:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ---------- filters ---------- */
+.pf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+.pf-searchbox {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.pf-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--pf-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font: 600 0.9rem 'Work Sans', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.pf-chip--small {
+  padding: 6px 14px;
+  font-size: 0.84rem;
+}
+.pf-chip:hover {
+  border-color: var(--pf-accent);
+  transform: translateY(-1px);
+}
+.pf-chip[aria-pressed='true'] {
+  border-color: var(--pf-accent);
+  background: var(--bg-alt);
+  box-shadow: inset 0 -3px 0 var(--pf-accent);
+}
+.pf-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pf-accent);
+}
+.pf-n {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* mobile dropdowns replace the chip rows on small screens */
+.pf-selects {
+  display: none;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.pf-selects > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pf-count {
+  margin: 8px 0 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pf-empty {
+  padding: 40px 20px;
+  border: 1.5px dashed var(--pf-line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- groups, grid, carousel ---------- */
+.pf-group {
+  margin-top: 44px;
+}
+.pf-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--pf-accent);
+}
+.pf-group-head .pf-h2 {
+  margin: 0;
+}
+.pf-seeall {
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 3px;
+}
+.pf-seeall:hover {
+  color: var(--amber);
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+.pf-car {
+  position: relative;
+}
+.pf-car-ctrl {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pf-circle {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.pf-circle:hover:not(:disabled) {
+  border-color: var(--amber);
+  background: var(--bg-alt);
+}
+.pf-circle:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pf-row {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 4px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.pf-row > .pf-card {
+  flex: 0 0 min(300px, 80%);
+  scroll-snap-align: start;
+}
+
+/* ---------- card ---------- */
+.pf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid var(--pf-line);
+  border-top: 4px solid var(--pf-accent);
+  border-radius: 14px;
+  background: var(--bg-alt);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf-card {
+    animation: pf-rise 0.5s both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+@keyframes pf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pf-card:hover,
+.pf-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--pf-accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+.pf-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg);
+}
+.pf-img,
+.pf-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.pf-card:hover .pf-card-media img {
+  transform: scale(1.06);
+}
+.pf-ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(135deg, var(--bg) 0 14px, var(--bg-alt) 14px 28px);
+  box-shadow: inset 0 -80px 80px -60px var(--pf-accent);
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.pf-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-left: 4px solid var(--pf-accent);
+  border-radius: 4px;
+  background: rgba(20, 14, 9, 0.85);
+  color: #f3e9d8;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pf-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+}
+.pf-card-title {
+  margin: 0;
+  font: 600 1.2rem/1.2 'Fraunces', Georgia, serif;
+  color: var(--cream);
+}
+.pf-blurb {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-tags li {
+  padding: 2px 10px;
+  border: 1px solid var(--pf-line);
+  border-radius: 999px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.pf-tags--big li {
+  padding: 0;
+  border: 0;
+}
+.pf-tags--big a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 1px solid var(--pf-line);
+  border-radius: 999px;
+  color: var(--cream);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.pf-tags--big a:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.pf-meta {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.pf-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  min-height: 44px;
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+/* the whole card is the click target */
+.pf-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.pf-view:focus-visible {
+  outline: none;
+}
+.pf-card:has(.pf-view:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+.pf-card:hover .pf-view {
+  color: var(--amber);
+}
+.pf-arrow {
+  transition: transform 0.2s;
+}
+.pf-card:hover .pf-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- pinterest ---------- */
+.pf-pin {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1.5px solid var(--pf-line);
+}
+.pf-pin-holder {
+  margin-top: 16px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- project page ---------- */
+.pf-dhead {
+  margin-bottom: 24px;
+}
+.pf-hero {
+  margin: 0 0 32px;
+  overflow: hidden;
+  border-radius: 14px;
+  border-bottom: 4px solid var(--pf-accent);
+}
+.pf-hero img {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  object-fit: cover;
+}
+.pf-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 36px;
+  margin-bottom: 20px;
+}
+.pf-story p {
+  margin: 0 0 1em;
+  max-width: 64ch;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+.pf-details {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1.5px solid var(--pf-line);
+  border-left: 4px solid var(--pf-accent);
+  border-radius: 12px;
+  background: var(--bg-alt);
+}
+.pf-details > div + div {
+  margin-top: 14px;
+}
+.pf-details dt {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pf-details dd {
+  margin: 2px 0 0;
+  line-height: 1.4;
+}
+.pf-block {
+  margin-top: 52px;
+}
+
+.pf-photos {
+  columns: 3 240px;
+  column-gap: 14px;
+}
+.pf-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg-alt);
+  cursor: zoom-in;
+  break-inside: avoid;
+}
+.pf-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s;
+}
+.pf-photo:hover img {
+  transform: scale(1.04);
+}
+.pf-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 14, 9, 0.8);
+  color: #f3e9d8;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pf-photo:hover .pf-zoom,
+.pf-photo:focus-visible .pf-zoom {
+  opacity: 1;
+}
+@media (hover: none) {
+  .pf-zoom {
+    opacity: 1;
+  }
+}
+
+.pf-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+}
+.pf-vfig {
+  margin: 0;
+}
+.pf-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+.pf-vfig figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.pf-vfig figcaption strong {
+  color: var(--cream);
+}
+
+/* ---------- feedback ---------- */
+.pf-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 560px;
+}
+.pf-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pf-form legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pf-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.pf-stars legend {
+  width: 100%;
+}
+.pf-stars label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.pf-stars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pf-star {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: color 0.15s, transform 0.15s;
+}
+.pf-stars label.on .pf-star {
+  color: var(--amber);
+}
+.pf-stars label:hover .pf-star {
+  transform: scale(1.15);
+}
+.pf-stars label:focus-within {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.pf-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.pf-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--amber);
+}
+.pf-field {
+  margin-top: 8px;
+}
+.pf-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pf-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 4px solid #d9503a;
+  border-radius: 6px;
+  background: var(--bg-alt);
+  color: var(--cream);
+}
+.pf-thanks {
+  max-width: 560px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--pf-accent);
+  border-radius: 12px;
+  background: var(--bg-alt);
+}
+.pf-thanks p {
+  margin: 0 0 12px;
+}
+
+.pf-cta {
+  margin-top: 56px;
+  padding: 28px 24px;
+  border: 1.5px solid var(--pf-line);
+  border-bottom: 4px solid var(--pf-accent);
+  border-radius: 14px;
+  background: var(--bg-alt);
+}
+
+/* ---------- lightbox (portaled outside .App: hardcoded colours) ---------- */
+.pf-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 64px 24px;
+  background: rgba(10, 7, 4, 0.94);
+  color: #f3e9d8;
+  font-family: 'Work Sans', system-ui, sans-serif;
+}
+.pf-lb-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+.pf-lb-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 210px);
+  object-fit: contain;
+  border-radius: 6px;
+}
+.pf-lb-cap {
+  max-width: 70ch;
+  text-align: center;
+}
+.pf-lb-cap p {
+  margin: 0;
+}
+.pf-lb-title {
+  font: 600 1.15rem 'Fraunces', Georgia, serif;
+}
+.pf-lb-text {
+  margin-top: 4px !important;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #d8c9b3;
+}
+.pf-lb-count {
+  margin-top: 6px !important;
+  font: 0.72rem 'IBM Plex Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a4907c;
+}
+.pf-lb-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #d4a054;
+  border-radius: 50%;
+  background: rgba(20, 14, 9, 0.85);
+  color: #f3e9d8;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.pf-lb-btn:hover {
+  border-color: #ff7a3d;
+  color: #ff7a3d;
+}
+.pf-lb-btn:focus-visible {
+  outline: 3px solid #ff7a3d;
+  outline-offset: 3px;
+}
+.pf-lb-close {
+  top: 12px;
+  right: 12px;
+}
+.pf-lb-prev {
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.pf-lb-next {
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .pf-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .pf-chips--cats,
+  .pf-chips--subs {
+    display: none;
+  }
+  .pf-selects {
+    display: flex;
+  }
+}
+@media (max-width: 480px) {
+  .pf-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .pf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-lb {
+    padding: 60px 8px 16px;
+  }
+  .pf-lb-prev,
+  .pf-lb-next {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+  .pf-lb-prev {
+    left: 12px;
+  }
+  .pf-lb-next {
+    right: 12px;
+  }
+  .pf-lb-img {
+    max-height: calc(100vh - 260px);
+  }
+  .pf-actions .pf-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-card,
+  .pf-card *,
+  .pf-chip,
+  .pf-photo img,
+  .pf-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pf-card:hover,
+  .pf-card:hover .pf-card-media img,
+  .pf-photo:hover img {
+    transform: none;
+  }
+}
